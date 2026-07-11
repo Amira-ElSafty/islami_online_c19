@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:islami_online_c19/model/quran_resources.dart';
 import 'package:islami_online_c19/ui/home/tabs/quran/details/sura_item_widget.dart';
+import 'package:islami_online_c19/utils/app_assets.dart';
 import 'package:islami_online_c19/utils/app_colors.dart';
 import 'package:islami_online_c19/utils/app_styles.dart';
 
@@ -24,7 +25,6 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
       loadSuraFile(index);
     }
     return Scaffold(
-      backgroundColor: AppColors.blackColor,
       appBar: AppBar(
         backgroundColor: AppColors.blackColor,
         centerTitle: true,
@@ -34,11 +34,17 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
           style: AppStyles.bold20Primary,
         ),
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-        child: Column(
-          spacing: height * 0.02,
+      body: Container(
+        decoration: BoxDecoration(
+          color: AppColors.blackColor,
+          image: DecorationImage(
+            fit: BoxFit.fill,
+            image: AssetImage(AppAssets.detailsBg),
+          ),
+        )child: Column(
+          spacing: height * 0.04,
           children: [
+            SizedBox(height: height * 0.001,),
             Text(
               QuranResources.arabicQuranSuraList[index],
               style: AppStyles.bold24Primary,
@@ -63,6 +69,7 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
                       itemCount: verses.length,
                     ),
             ),
+            SizedBox(height: height * 0.08,)
           ],
         ),
       ),

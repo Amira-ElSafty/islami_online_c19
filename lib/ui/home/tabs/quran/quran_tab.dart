@@ -71,7 +71,7 @@ class QuranTab extends StatelessWidget {
                   onTap: () {
                     //todo: navigate to sura details screen
                     Navigator.of(context).pushNamed(
-                      AppRoutes.suraDetailsRouteName,
+                      AppRoutes.suraDetails1RouteName,
                       arguments: index,
                     );
                   },

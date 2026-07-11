@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:islami_online_c19/ui/home/home_screen.dart';
+import 'package:islami_online_c19/ui/home/tabs/hadeth/hadeth_details_screen.dart';
 import 'package:islami_online_c19/ui/home/tabs/quran/details/sura_details_screen.dart';
 import 'package:islami_online_c19/utils/app_routes.dart';
 import 'package:islami_online_c19/utils/app_theme.dart';
+
+import 'ui/home/tabs/quran/details/sura_details_screen1.dart';
 
 void main() {
   runApp(MyApp());
@@ -21,6 +24,8 @@ class MyApp extends StatelessWidget {
       routes: {
         AppRoutes.homeRouteName: (context) => HomeScreen(),
         AppRoutes.suraDetailsRouteName: (context) => SuraDetailsScreen(),
+        AppRoutes.hadethDetailsRouteName: (context) => HadethDetailsScreen(),
+        AppRoutes.suraDetails1RouteName: (context) => SuraDetailsScreen1(),
       },
     );
   }

@@ -13,4 +13,13 @@ class AppAssets {
   static const String iconSearch = 'assets/images/icon_search.png';
   static const String mostRecent = 'assets/images/most_recent_image.png';
   static const String vector = 'assets/images/vector.png';
+  static const String leftCornerImage = 'assets/images/img_left_corner.png';
+  static const String rightCornerImage = 'assets/images/img_right_corner.png';
+  static const String mosqueImage = 'assets/images/mosque_image.png';
+  static const String detailsBg = 'assets/images/details_bg.png';
+  static const String hadethRightCorner =
+      'assets/images/hadeth_right_corner.png';
+  static const String hadethMosque = 'assets/images/hadeth_mosque.png';
+  static const String hadethBackground = 'assets/images/hadeth_background.png';
+  static const String hadethLeftCorner = 'assets/images/hadeth_left_corner.png';
 }
