@@ -41,7 +41,8 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
             fit: BoxFit.fill,
             image: AssetImage(AppAssets.detailsBg),
           ),
-        )child: Column(
+        ),
+        child: Column(
           spacing: height * 0.04,
           children: [
             SizedBox(height: height * 0.001,),
