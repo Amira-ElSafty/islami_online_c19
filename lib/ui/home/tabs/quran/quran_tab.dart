@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:islami_online_c19/cache/shared_prefs_utils.dart';
+import 'package:islami_online_c19/model/quran_resources.dart';
+import 'package:islami_online_c19/ui/home/tabs/quran/most_recent_widget.dart';
 import 'package:islami_online_c19/ui/home/tabs/quran/sura_widget.dart';
 import 'package:islami_online_c19/utils/app_assets.dart';
 import 'package:islami_online_c19/utils/app_colors.dart';
 import 'package:islami_online_c19/utils/app_routes.dart';
 import 'package:islami_online_c19/utils/app_styles.dart';
 
-class QuranTab extends StatelessWidget {
-  const QuranTab({super.key});
+class QuranTab extends StatefulWidget {
+  QuranTab({super.key});
+
+  @override
+  State<QuranTab> createState() => _QuranTabState();
+}
+
+class _QuranTabState extends State<QuranTab> {
+  List<int> filterList = List.generate(114,
+        (index) => index,);
+
+  /// 114
 
   @override
   Widget build(BuildContext context) {
@@ -14,68 +27,47 @@ class QuranTab extends StatelessWidget {
     var height = MediaQuery.of(context).size.height;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-      child: Column(
-        spacing: height * 0.02,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(
-            cursorColor: AppColors.primaryColor,
-            style: AppStyles.bold16White,
-            decoration: InputDecoration(
-              enabledBorder: builtTextFieldDecoration(),
-              focusedBorder: builtTextFieldDecoration(),
-              prefixIcon: Image.asset(AppAssets.iconSearch),
-              hintText: 'Sura Name',
-              hintStyle: AppStyles.bold16White,
-            ),
-          ),
-          Text('Most Recently', style: AppStyles.bold16White),
-          SizedBox(
-            height: height * 0.18,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) {
-                return Container(
-                  padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: AppColors.primaryColor,
-                  ),
-                  child: Row(
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Al-Anbiya', style: AppStyles.bold24Black),
-                          Text('الأنبياء', style: AppStyles.bold24Black),
-                          Text('112 Verses', style: AppStyles.bold14Black),
-                        ],
-                      ),
-                      Image.asset(AppAssets.mostRecent),
-                    ],
-                  ),
-                );
+      child: SingleChildScrollView(
+        child: Column(
+          spacing: height * 0.02,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              cursorColor: AppColors.primaryColor,
+              style: AppStyles.bold16White,
+              onChanged: (text) {
+                //todo: search by sura name
+                searchBySuraName(text);
               },
-              separatorBuilder: (context, index) {
-                return SizedBox(width: width * 0.04);
-              },
-              itemCount: 10,
+              decoration: InputDecoration(
+                enabledBorder: builtTextFieldDecoration(),
+                focusedBorder: builtTextFieldDecoration(),
+                prefixIcon: Image.asset(AppAssets.iconSearch),
+                hintText: 'Sura Name',
+                hintStyle: AppStyles.bold16White,
+              ),
             ),
-          ),
-          Text('Suras List', style: AppStyles.bold16White),
-          Expanded(
-            child: ListView.separated(
+            MostRecentWidget(),
+            Text('Suras List', style: AppStyles.bold16White),
+            filterList.isEmpty ?
+            Center(child: Text('No Sura Name Found',
+              style: AppStyles.bold20Primary,),)
+                :
+            ListView.separated(
+              physics: NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
               itemBuilder: (context, index) {
                 return InkWell(
                   onTap: () {
+                    //todo: save last sura index
+                    saveLastSuraIndex(filterList[index]);
                     //todo: navigate to sura details screen
                     Navigator.of(context).pushNamed(
                       AppRoutes.suraDetails1RouteName,
-                      arguments: index,
+                      arguments: filterList[index],
                     );
                   },
-                  child: SuraWidget(index: index),
+                  child: SuraWidget(index: filterList[index]),
                 );
               },
               separatorBuilder: (context, index) {
@@ -87,18 +79,36 @@ class QuranTab extends StatelessWidget {
                   endIndent: width * 0.06,
                 );
               },
-              itemCount: 114,
+              itemCount: filterList.length,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
-
   OutlineInputBorder builtTextFieldDecoration() {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
       borderSide: BorderSide(color: AppColors.primaryColor, width: 2),
     );
+  }
+
+  void searchBySuraName(String suraName) {
+    List<int> searchList = [];
+    for (int i = 0; i < QuranResources.englishQuranSuraList.length; i++) {
+      /// toLowerCase() => Saba => saba
+      /// toUpperCase() => Saba => SABA
+      if (QuranResources.englishQuranSuraList[i].toLowerCase().
+      contains(suraName.toLowerCase())) {
+        searchList.add(i);
+      }
+      if (QuranResources.arabicQuranSuraList[i].contains(suraName)) {
+        searchList.add(i);
+      }
+    }
+    filterList = searchList;
+    setState(() {
+
+    });
   }
 }

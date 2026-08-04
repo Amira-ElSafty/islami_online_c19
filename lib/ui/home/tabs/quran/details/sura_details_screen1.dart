@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:islami_online_c19/model/quran_resources.dart';
+import 'package:islami_online_c19/providers/most_recent_provider.dart';
 import 'package:islami_online_c19/ui/home/tabs/quran/details/sura_content_widget.dart';
 import 'package:islami_online_c19/utils/app_assets.dart';
 import 'package:islami_online_c19/utils/app_colors.dart';
 import 'package:islami_online_c19/utils/app_styles.dart';
+import 'package:provider/provider.dart';
 
 class SuraDetailsScreen1 extends StatefulWidget {
   SuraDetailsScreen1({super.key});
@@ -15,11 +17,13 @@ class SuraDetailsScreen1 extends StatefulWidget {
 
 class _SuraDetailsScreen1State extends State<SuraDetailsScreen1> {
   String verses = '';
+  late MostRecentProvider mostRecentProvider;
 
   @override
   Widget build(BuildContext context) {
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
+    mostRecentProvider = Provider.of<MostRecentProvider>(context);
     int index = ModalRoute.of(context)?.settings.arguments as int;
     if (verses.isEmpty) {
       loadSuraFile(index);
@@ -70,6 +74,13 @@ class _SuraDetailsScreen1State extends State<SuraDetailsScreen1> {
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    mostRecentProvider.getMostRecentList();
   }
 
   void loadSuraFile(int index) async {
